@@ -29,7 +29,7 @@ const Home = () => {
               👋 Welcome to my portfolio
             </p>
             <h1 className="text-2xl sm:text-3xl md:text-4xl xl:text-5xl w-full font-bold leading-tight">
-              Hello I'm
+              Hello I&apos;m
             </h1>
           </motion.div>
 
