@@ -30,7 +30,7 @@ const Nav = () => {
   const location = usePathname();
 
   return (
-    <div className="flex flex-row space-x-5">
+    <div className="flex flex-row space-x-7">
       {item.map((item) => (
         <Link
           href={item.link}
