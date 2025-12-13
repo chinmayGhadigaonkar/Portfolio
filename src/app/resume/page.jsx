@@ -105,6 +105,7 @@ const Resume = () => {
                             <span className="w-[6px] h-[6px] rounded-full bg-accent-Default"></span>
                             <p className="text-white/60">{item.company}</p>
                           </div>
+                          
                         </li>
                       ))}
                     </ul>
