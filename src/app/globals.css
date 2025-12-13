@@ -9,3 +9,30 @@
     @apply font-primary bg-primary text-white leading-loose;
   }
 }
+
+/* Text Selection Styling */
+::selection {
+  background-color: #00ff99;
+  color: #1c1c22;
+}
+
+::-moz-selection {
+  background-color: #00ff99;
+  color: #1c1c22;
+}
+
+/* Gradient Animation for Hero Name */
+@keyframes gradient {
+  0%, 100% {
+    background-size: 200% 200%;
+    background-position: left center;
+  }
+  50% {
+    background-size: 200% 200%;
+    background-position: right center;
+  }
+}
+
+.animate-gradient {
+  animation: gradient 4s ease infinite;
+}

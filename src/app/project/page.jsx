@@ -9,7 +9,7 @@ const Projects = () => {
     {
       img: "/image/EcommerceStore.png",
       title: "MERN Store",
-      description: "A full stack store",
+      description: "A full stack e-commerce platform with advanced features",
       stack: "MERN Stack",
       github: "https://github.com/chinmayGhadigaonkar/E-Commerce-Store",
       live: "",
@@ -17,15 +17,15 @@ const Projects = () => {
     {
       img: "/image/ChatApp.png",
       title: "Chat App",
-      description: "A full stack Chat App  ",
-      stack: "MERN Stack, Socket Io",
+      description: "Real-time messaging application with Socket.IO integration",
+      stack: "MERN Stack, Socket.IO",
       github: "https://github.com/chinmayGhadigaonkar/Chat-App-Frontend",
       live: "https://chat-app-frontend-eight-orpin.vercel.app/login",
     },
     {
       img: "/image/LernUp.png",
       title: "LearnUp",
-      description: "A full stack project  ",
+      description: "Interactive learning management system for students",
       stack: "MERN Stack",
       github: "https://github.com/chinmayGhadigaonkar/LearnUp",
       live: "",
@@ -33,7 +33,7 @@ const Projects = () => {
     {
       img: "/image/INoteBook.png",
       title: "INotebook",
-      description: "A full stack note taking app",
+      description: "Cloud-based note-taking app with secure authentication",
       stack: "MERN Stack",
       github: "https://github.com/chinmayGhadigaonkar/INotebook",
       live: "https://inotebook-fww0.onrender.com/",
@@ -41,79 +41,135 @@ const Projects = () => {
     {
       img: "/image/BarberShop.png",
       title: "Barber Shop",
-      description: "A static website for a barber shop",
+      description: "Modern landing page with smooth animations and booking",
       stack: "HTML, CSS, JS",
       github: "https://github.com/chinmayGhadigaonkar/Barber-Shop-Landing-Page",
       live: "https://barber-shop-landing-page.onrender.com/",
     },
   ];
 
+  // Container animation variants
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  // Card animation variants
+  const cardVariants = {
+    hidden: { 
+      opacity: 0, 
+      y: 50,
+      scale: 0.9,
+    },
+    show: { 
+      opacity: 1, 
+      y: 0,
+      scale: 1,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 15,
+        duration: 0.6,
+      },
+    },
+  };
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
-        transition: { delay: 0.4, duration: 0.4, ease: "easeIn" },
+        transition: { delay: 0.2, duration: 0.5, ease: "easeOut" },
       }}
-      className="py-12 xl:py-0 min-h-screen"
+      className="py-16 xl:py-24 min-h-screen"
     >
-      <div className="container mx-auto">
-        <motion.h1 
-          initial={{ opacity: 0, y: -20 }}
+      <div className="container mx-auto px-4">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-4xl xl:text-5xl font-bold text-center mb-16"
+          transition={{ delay: 0.1, duration: 0.6, ease: "easeOut" }}
+          className="text-center mb-20"
         >
-          My <span className="text-accent">Projects</span>
-        </motion.h1>
+          <h1 className="text-5xl xl:text-6xl font-bold mb-4">
+            My <span className="text-accent-Default">Projects</span>
+          </h1>
+          <p className="text-white/60 text-lg max-w-2xl mx-auto">
+            Explore my latest work and creative solutions
+          </p>
+        </motion.div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+        {/* Projects Grid */}
+        <motion.div 
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 xl:gap-10"
+        >
           {projects.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 + index * 0.1 }}
-              className="group relative bg-gradient-to-br from-secondary/60 to-secondary/30 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:border-accent/50 transition-all duration-500"
+              variants={cardVariants}
+              whileHover={{ 
+                y: -12,
+                transition: { duration: 0.3, ease: "easeOut" }
+              }}
+              className="group cursor-pointer relative bg-[#27272c] rounded-3xl overflow-hidden shadow-2xl hover:shadow-accent-Default/20 transition-all duration-500"
             >
+              {/* Glow Effect on Hover */}
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-accent-Default to-accent-hover rounded-3xl opacity-0 group-hover:opacity-100 blur-xl transition-all duration-500 -z-10"></div>
+              
+              {/* Card Border */}
+              <div className="absolute inset-0 rounded-3xl border border-white/5 group-hover:border-accent-Default/50 transition-all duration-500"></div>
+
               {/* Image Container */}
-              <div className="relative w-full h-56 overflow-hidden">
+              <div className="relative w-full h-64 overflow-hidden">
                 <Image
                   src={item.img}
                   alt={item.title}
                   fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="object-cover group-hover:scale-110 group-hover:rotate-2 transition-all duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/50 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#27272c] via-[#27272c]/60 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-500"></div>
               </div>
 
               {/* Content */}
-              <div className="p-6 space-y-4">
-                <h2 className="text-2xl font-bold text-white group-hover:text-accent transition-colors duration-300">
+              <div className="relative p-7 space-y-5 bg-gradient-to-b from-[#27272c] to-[#1f1f23]">
+                {/* Title */}
+                <h2 className="text-2xl xl:text-3xl font-bold text-white group-hover:text-accent-Default transition-colors duration-300">
                   {item.title}
                 </h2>
                 
-                <p className="text-white/70 text-base leading-relaxed">
+                {/* Description */}
+                <p className="text-white/60 text-sm xl:text-base leading-relaxed min-h-[3rem]">
                   {item.description}
                 </p>
                 
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                  <p className="text-accent text-sm font-semibold tracking-wide uppercase">
+                {/* Tech Stack Badge */}
+                <div className="flex items-center gap-2 py-3">
+                  <span className="w-2 h-2 rounded-full bg-accent-Default animate-pulse shadow-lg shadow-accent-Default/50"></span>
+                  <p className="text-accent-Default text-xs xl:text-sm font-bold tracking-wider uppercase">
                     {item.stack}
                   </p>
                 </div>
 
-                {/* Links */}
-                <div className="flex items-center gap-4 pt-4 border-t border-white/10">
+                {/* Action Links */}
+                <div className="flex items-center gap-6 pt-5 border-t border-white/10">
                   <a
                     href={item.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-white/70 hover:text-accent transition-all duration-300 group/link"
+                    className="flex items-center gap-2 text-white/60 hover:text-accent-Default transition-all duration-300 group/link"
                   >
-                    <SiGithub className="text-2xl group-hover/link:scale-110 transition-transform" />
-                    <span className="text-sm font-medium">Code</span>
+                    <SiGithub className="text-2xl group-hover/link:scale-125 group-hover/link:rotate-12 transition-all duration-300" />
+                    <span className="text-sm font-semibold">Code</span>
                   </a>
                   
                   {item.live && (
@@ -121,22 +177,27 @@ const Projects = () => {
                       href={item.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-white/70 hover:text-accent transition-all duration-300 group/link"
+                      className="flex items-center gap-2 px-4 py-2 bg-accent-Default/10 hover:bg-accent-Default text-white/60 hover:text-primary rounded-lg transition-all duration-300 group/link border border-accent-Default/20 hover:border-accent-Default"
                     >
-                      <RiLiveLine className="text-2xl group-hover/link:scale-110 transition-transform" />
-                      <span className="text-sm font-medium">Live</span>
+                      <RiLiveLine className="text-xl group-hover/link:scale-110 transition-transform duration-300" />
+                      <span className="text-sm font-bold">Live Demo</span>
                     </a>
                   )}
                 </div>
               </div>
 
-              {/* Accent Border Effect */}
-              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-accent/20 via-transparent to-accent/20"></div>
+              {/* Animated Corner Accent */}
+              <div className="absolute top-0 left-0 w-20 h-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-accent-Default/30 to-transparent rounded-br-full"></div>
+              </div>
+              
+              {/* Bottom Right Accent */}
+              <div className="absolute bottom-0 right-0 w-32 h-32 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute bottom-0 right-0 w-full h-full bg-gradient-to-tl from-accent-Default/20 to-transparent rounded-tl-full"></div>
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </motion.section>
   );

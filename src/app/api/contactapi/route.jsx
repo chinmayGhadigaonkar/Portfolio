@@ -10,8 +10,8 @@ export async function POST(request) {
     );
   }
 
-  const password = process.env.NEXT_PUBLIC_EMAIL_PASSWORD;
-  const myEmail = process.env.NEXT_PUBLIC_PERSONAL_EMAIL;
+  const password = process.env.EMAIL_PASSWORD;
+  const myEmail = process.env.PERSONAL_EMAIL;
 
   // Handle JSON data parsing
   let data;
@@ -44,7 +44,7 @@ export async function POST(request) {
   const phoneno = data.phoneno;
   const message = data.message;
 
-  console.log(+" " + password);
+  console.log("Email:", myEmail, "Password configured:", !!password);
 
   // Configure the email transport
   const transporter = nodemailer.createTransport({

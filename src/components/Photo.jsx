@@ -14,6 +14,7 @@ const Photo = () => {
         }}
         className="text-center"
       >
+        
         {/* Image */}
         <motion.div
           initial={{ opacity: 0 }}
