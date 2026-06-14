@@ -64,7 +64,7 @@ const Home = () => {
             transition={{ delay: 0.5, duration: 0.5 }}
             className="flex justify-center md:justify-start items-center w-full flex-col sm:flex-row gap-3 sm:gap-4 pt-2 md:pt-4"
           >
-            <a download="ChinmayResume.pdf" href="/ChinmayResume.pdf">
+            <a download="Chinmay_Resume.pdf" href="/Chinmay_Resume.pdf">
               <Button 
                 size="lg" 
                 variant="outline"

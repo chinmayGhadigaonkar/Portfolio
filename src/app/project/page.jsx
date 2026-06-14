@@ -6,6 +6,24 @@ import { RiLiveLine } from "react-icons/ri";
 
 const Projects = () => {
   const projects = [
+    
+    {
+  img: "/image/slackClone.png",
+  title: "Slack Clone",
+  description: "Slack-inspired chat platform.",
+  stack: "PERN Stack, Prisma, Redis, BullMQ, Socket.IO",
+  github: "https://github.com/chinmayGhadigaonkar/monorepo",
+  live: "https://monorepo-frontend-delta.vercel.app/signin",
+},
+    {
+      img: "/image/ChatApp.png",
+      title: "Chat App",
+      description: "Real-time messaging application with Socket.IO integration",
+      stack: "MERN Stack, Socket.IO",
+      github: "https://github.com/chinmayGhadigaonkar/Chat-App-Frontend",
+      live: "https://chat-app-frontend-eight-orpin.vercel.app/login",
+    },
+
     {
       img: "/image/EcommerceStore.png",
       title: "MERN Store",
@@ -15,12 +33,12 @@ const Projects = () => {
       live: "",
     },
     {
-      img: "/image/ChatApp.png",
-      title: "Chat App",
-      description: "Real-time messaging application with Socket.IO integration",
-      stack: "MERN Stack, Socket.IO",
-      github: "https://github.com/chinmayGhadigaonkar/Chat-App-Frontend",
-      live: "https://chat-app-frontend-eight-orpin.vercel.app/login",
+      img: "/image/multiReasearchAgent.png",
+      title: "Multi Research Agent",
+      description: "AI research agent that collects, analyzes, and summarizes information.",
+      stack: "Python, LangChain, Streamlit, MistralAI",
+      github: "https://github.com/chinmayGhadigaonkar/Multi-Research-Agent-",
+      live: "https://multi-research-agent-test.streamlit.app/",
     },
     {
       img: "/image/LernUp.png",
@@ -28,7 +46,7 @@ const Projects = () => {
       description: "Interactive learning management system for students",
       stack: "MERN Stack",
       github: "https://github.com/chinmayGhadigaonkar/LearnUp",
-      live: "",
+      live: "https://github.com/chinmayGhadigaonkar/LearnUp",
     },
     {
       img: "/image/INoteBook.png",
@@ -141,7 +159,7 @@ const Projects = () => {
               </div>
 
               {/* Content */}
-              <div className="relative p-7 space-y-5 bg-gradient-to-b from-[#27272c] to-[#1f1f23]">
+              <div className="relative p-7 space-y-5 bg-gradient-to-b from-[#27272c] to-[#1f1f23] h-full">
                 {/* Title */}
                 <h2 className="text-2xl xl:text-3xl font-bold text-white group-hover:text-accent-Default transition-colors duration-300">
                   {item.title}

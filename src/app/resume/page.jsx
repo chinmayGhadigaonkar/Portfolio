@@ -31,7 +31,7 @@ const Resume = () => {
     info: [
       { fieldName: "Name", fieldValue: "Chinmay Ghadigaonkar" },
       { fieldName: "Phone No", fieldValue: "(+91) 8591244736" },
-      { fieldName: "Experience", fieldValue: "1+ year" },
+      { fieldName: "Experience", fieldValue: "2+ year" },
       { fieldName: "Nationality", fieldValue: "Indian" },
       { fieldName: "Email", fieldValue: "ghadigaonkarchinmay@gmail.com" },
       { fieldName: "Language", fieldValue: "English, Marathi, Hindi   " },
