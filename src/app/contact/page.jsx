@@ -97,7 +97,7 @@ const Contact = () => {
     },
     {
       title: "Address",
-      description: "07, Satya Vijay Chawl, Dahisar (East), Mumbai-400068.",
+      description: "Dahisar (East), Mumbai-400068.",
       icon: <FaMapMarkerAlt />,
     },
   ];

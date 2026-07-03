@@ -14,13 +14,16 @@ const Photo = () => {
         }}
         className="relative flex items-center justify-center"
       >
-        
-        {/* Image */}
+        {/* Floating Image Wrapper */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{
             opacity: 1,
-            transition: { delay: 2.4, duration: 0.4, ease: "easeInOut" },
+            y: [-6, 6, -6],
+          }}
+          transition={{
+            opacity: { delay: 2.4, duration: 0.4, ease: "easeInOut" },
+            y: { duration: 5, repeat: Infinity, ease: "easeInOut" },
           }}
           className="w-[298px] h-[298px] xl:w-[498px] xl:h-[498px] mix-blend-lighten absolute"
         >
@@ -34,7 +37,7 @@ const Photo = () => {
           />
         </motion.div>
 
-        {/* Circle */}
+        {/* Rotating Dashed SVG Circle */}
         <motion.svg
           className="w-[300px] xl:w-[506px] h-[300px] xl:h-[506px]"
           fill="transparent"
