@@ -9,20 +9,27 @@ import { motion } from "framer-motion";
 
 const Home = () => {
   return (
-    <div className="flex-1 w-full my-4">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: 1,
+        transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+      }}
+      className="flex-1 w-full my-4"
+    >
       <div className="flex h-full px-5 py-5 flex-col w-full md:flex-row gap-2 justify-between">
         {/* Left Side - Text Content */}
         <motion.div 
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          transition={{ delay: 2.4, duration: 0.6, ease: "easeOut" }}
           className="flex-1 w-full md:order-none order-2 md:w-3/5 space-y-4 md:space-y-6 flex justify-center flex-col items-center md:items-start text-center md:text-start"
         >
           {/* Greeting */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
+            transition={{ delay: 2.6, duration: 0.5 }}
             className="space-y-1 md:space-y-2 w-full"
           >
             <p className="text-sm md:text-base lg:text-lg text-white/70 font-light tracking-wide">
@@ -37,7 +44,7 @@ const Home = () => {
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
+            transition={{ delay: 2.7, duration: 0.5 }}
             className="text-2xl sm:text-3xl md:text-4xl xl:text-5xl w-full font-extrabold bg-gradient-to-r from-accent-Default via-accent-hover to-accent-Default bg-clip-text text-transparent pb-2 animate-gradient"
           >
             Chinmay Ghadigaonkar
@@ -48,7 +55,7 @@ const Home = () => {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
+            transition={{ delay: 2.8, duration: 0.5 }}
             className="text-sm sm:text-base md:text-lg text-white/70 font-light leading-relaxed max-w-2xl px-2 md:px-0"
           >
             I excel at crafting{" "}
@@ -61,7 +68,7 @@ const Home = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
+            transition={{ delay: 2.9, duration: 0.5 }}
             className="flex justify-center md:justify-start items-center w-full flex-col sm:flex-row gap-3 sm:gap-4 pt-2 md:pt-4"
           >
             <a download="Chinmay_Resume.pdf" href="/Chinmay_Resume.pdf">
@@ -89,7 +96,7 @@ const Home = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.6, duration: 0.5 }}
+            transition={{ delay: 3.0, duration: 0.5 }}
             className="flex flex-wrap justify-center md:justify-start gap-2 md:gap-3 pt-2 w-full"
           >
             {["Full Stack Developer", "PERN Developer", "Frontend Developer" , "Backend Developer"].map((tag, index) => (
@@ -108,7 +115,7 @@ const Home = () => {
           <Photo />
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
