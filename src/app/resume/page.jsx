@@ -1,208 +1,128 @@
-"use client"
-import React from "react";
-import { motion } from "framer-motion";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ScrollArea } from "@/components/ui/scroll-area"
-import experience from "@/data/Experience.json"
-import education from "@/data/Education.json"
-import { FaHtml5, FaCss3, FaJs, FaReact, FaNodeJs } from "react-icons/fa";
-import {
-  SiNextdotjs,
-  SiTailwindcss,
-  SiMongodb,
-  SiMongoose,
-  SiExpress,
-  SiGit,
-  SiTypescript,
-} from "react-icons/si";
-import {
-  TooltipProvider,
-  TooltipTrigger,
-  Tooltip,
-  TooltipContent,
-} from "@/components/ui/tooltip";
-import { PiFileSqlBold } from "react-icons/pi";
+import { certifications, education, experiences, skillGroups } from "@/data/portfolio";
+import { siteConfig } from "@/lib/site";
 
-const Resume = () => {
-  const about = {
-    title: "About Me",
-    description:
-      "Hi! I’m Chinmay Ghadigaonkar, a Mumbai-based full-stack developer with a Bachelor’s in Engineering. With a strong foundation in HTML, CSS, JavaScript, React.js, and Express.js, I enjoy building interactive, responsive applications.  ",
-    info: [
-      { fieldName: "Name", fieldValue: "Chinmay Ghadigaonkar" },
-      { fieldName: "Phone No", fieldValue: "(+91) 8591244736" },
-      { fieldName: "Experience", fieldValue: "2+ year" },
-      { fieldName: "Nationality", fieldValue: "Indian" },
-      { fieldName: "Email", fieldValue: "ghadigaonkarchinmay@gmail.com" },
-      { fieldName: "Language", fieldValue: "English, Marathi, Hindi   " },
-    ],
-  };
-
-  const skillsComp = {
-    title: "My Skills",
-    description:
-      "I'm skilled in frontend technologies like HTML, CSS, JavaScript, and React.js, and use Node.js with Express.js for backend development. I work with MongoDB for data management and have a solid grasp of Java and JavaScript for full-stack development. ",
-    skillList: [
-      { skillIcon: <FaHtml5 />, skillName: "Html5" },
-      { skillIcon: <FaCss3 />, skillName: "CSS3" },
-      { skillIcon: <SiTailwindcss />, skillName: "TailwindCSS" },
-      { skillIcon: <FaJs />, skillName: "JavaScript" },
-      { skillIcon: <SiTypescript />, skillName: "TypeScript" },
-      { skillIcon: <FaReact />, skillName: "React" },
-      { skillIcon: <SiNextdotjs />, skillName: "NextJs" },
-      { skillIcon: <FaNodeJs />, skillName: "NodeJs" },
-      { skillIcon: <SiExpress />, skillName: "ExpressJS" },
-      { skillIcon: <SiMongoose />, skillName: "Mongoose" },
-      { skillIcon: <SiMongodb />, skillName: "MongoDB" },
-      { skillIcon: <PiFileSqlBold />, skillName: "SQL" },
-
-      { skillIcon: <SiGit />, skillName: "Git" },
-    ],
-  };
-
-  return (
-    <div>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{
-          opacity: 1,
-          transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
-        }}
-        className="min-h-[80vh] flex items-center justify-items-center py-12 xl:py-0"
-      >
-        <div className="container mx-auto">
-          <Tabs
-            defaultValue="education"
-            className="flex flex-col xl:flex-row gap-[60px]"
-          >
-            <TabsList className="flex flex-col w-full max-w-[380px] mx-auto xl:mx-0 gap-6">
-              <TabsTrigger value="education">Education</TabsTrigger>
-              <TabsTrigger value="experience">Experience</TabsTrigger>
-              <TabsTrigger value="skills">Skills</TabsTrigger>
-              <TabsTrigger value="about me">About me</TabsTrigger>
-            </TabsList>
-            <div className="min-h-[70vh] w-full">
-              <TabsContent value="experience" className="w-full">
-                <div className="flex flex-col gap-[30px] text-center xl:text-left">
-                  <h3 className="text-4xl font-bold">My Experience</h3>
-                  <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                    Full-Stack Developer with experience building responsive web applications using React.js, Node.js, and MongoDB. Skilled in creating clean, efficient UIs and developing robust backend APIs for seamless functionality.
-                  </p>
-                  <ScrollArea className="h-[400px]">
-                    <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
-                      {experience.map((item, index) => (
-                        <li
-                          key={index}
-                          className="bg-[#232329] lg:pl-3 h-[184px] py-4 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
-                        >
-                          <span className="text-accent-Default">
-                            {item.duration}
-                          </span>
-                          <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
-                            {item.position}
-                          </h3>
-                          <div className="flex items-center gap-3">
-                            <span className="w-[6px] h-[6px] rounded-full bg-accent-Default"></span>
-                            <p className="text-white/60">{item.company}</p>
-                          </div>
-                          
-                        </li>
-                      ))}
-                    </ul>
-                  </ScrollArea>
-                </div>
-              </TabsContent>
-              <TabsContent value="education" className="w-full">
-                <div className="flex flex-col gap-[30px] text-center xl:text-left">
-                  <h3 className="text-4xl font-bold">My Education</h3>
-                  <ScrollArea className="h-[400px]">
-                    <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
-                      {education.map((item, index) => (
-                        <li
-                          key={index}
-                          className="bg-[#232329] lg:pl-3 h-[184px] py-4 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
-                        >
-                          <span className="text-accent-Default">
-                            {item.duration}
-                          </span>
-                          <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
-                            {item.field}
-                          </h3>
-                          <div className="flex items-center gap-3">
-                            <span className="w-[6px] h-[6px] rounded-full bg-accent-Default"></span>
-                            <p className="text-white/60">
-                              Percentage: {item.percentage}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            <span className="w-[6px] h-[6px] rounded-full bg-accent-Default"></span>
-                            <p className="text-white/60">{item.CollegeName}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </ScrollArea>
-                </div>
-              </TabsContent>
-              <TabsContent value="skills" className="w-full h-full">
-                <div className="flex flex-col gap-[30px]">
-                  <div className="flex flex-col gap-[30px] text-center xl:text-left">
-                    <h3 className="text-4xl font-bold">{skillsComp.title}</h3>
-                    <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                      {skillsComp.description}
-                    </p>
-                  </div>
-                  <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:gap-[30px] gap-4">
-                    {skillsComp.skillList.map((skill, index) => (
-                      <li key={index}>
-                        <TooltipProvider delayDuration={100}>
-                          <Tooltip>
-                            <TooltipTrigger className="w-full h-[150px] bg-[#232329] rounded-xl flex justify-center items-center group">
-                              <div className="text-6xl group-hover:text-accent-Default transition-all duration-300">
-                                {skill.skillIcon}
-                              </div>
-                            </TooltipTrigger>
-                            <TooltipContent>{skill.skillName}</TooltipContent>
-                          </Tooltip>
-                        </TooltipProvider>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </TabsContent>
-              <TabsContent
-                value="about me"
-                className="w-full text-center xl:text-left "
-              >
-                <div className="flex flex-col gap-[30px]">
-                  <h3 className="text-4xl font-bold"> {about.title}</h3>
-                  <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                    {" "}
-                    {about.description}
-                  </p>
-                  <ul className="grid grid-cols-1  xl:grid-cols-2 gap-y-4    mx-auto xl:mx-0 ">
-                    {about.info.map((item, index) => {
-                      return (
-                        <li
-                          key={index}
-                          className="flex   items-center justify-center    xl:justify-start gap-4"
-                        >
-                          <span className="text-white/40 ">
-                            {item.fieldName}
-                          </span>
-                          <span className="text-md ">{item.fieldValue}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              </TabsContent>
-            </div>
-          </Tabs>
-        </div>
-      </motion.div>
-    </div>
-  );
+export const metadata = {
+  title: "Resume",
+  description:
+    "Resume of Chinmay Ghadigaonkar, Full Stack Developer at Vighnotech in Mumbai. Experience with Next.js, TypeScript, PostgreSQL, Prisma, Redis, Socket.IO, BullMQ, and Docker.",
+  alternates: { canonical: "/resume" },
 };
 
-export default Resume;
+export default function ResumePage() {
+  return (
+    <section className="py-12 sm:py-20">
+      <div className="container-site max-w-4xl space-y-14">
+        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-borderc">
+          <div className="space-y-2.5 max-w-xl">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-fg">
+              {siteConfig.name}
+            </h1>
+            <p className="text-base text-fg-secondary leading-relaxed">
+              Full-stack developer based in Mumbai building Next.js, TypeScript,
+              PostgreSQL, Redis, and real-time software.
+            </p>
+          </div>
+
+          <a
+            href={siteConfig.resumePath}
+            download="Chinmay_Resume.pdf"
+            className="btn-press inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-accent-btn hover:bg-accent-hover text-accent-btnfg text-sm font-semibold shrink-0"
+          >
+            Download PDF
+          </a>
+        </header>
+
+        <section className="space-y-6">
+          <h2 className="text-xl font-bold text-fg">Experience</h2>
+          {experiences.map((exp) => (
+            <div key={exp.company} className="space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h3 className="text-lg font-semibold text-fg">
+                    {exp.role}, {exp.company}
+                  </h3>
+                  <p className="text-sm text-fg-muted">{exp.location}</p>
+                </div>
+                <p className="text-sm text-fg-secondary">{exp.duration}</p>
+              </div>
+
+              <ul className="space-y-3 list-disc pl-5 text-[15px] text-fg-secondary leading-relaxed">
+                {exp.highlights.map((item) => (
+                  <li key={item.metric}>
+                    <strong className="font-semibold text-fg">
+                      {item.metric}:
+                    </strong>{" "}
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        <section className="space-y-5 pt-8 border-t border-borderc">
+          <h2 className="text-xl font-bold text-fg">Skills</h2>
+          <div className="divide-y divide-borderc">
+            {skillGroups.map((group) => (
+              <div
+                key={group.category}
+                className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
+              >
+                <h3 className="sm:col-span-4 text-sm font-semibold text-fg">
+                  {group.category}
+                </h3>
+                <p className="sm:col-span-8 text-sm text-fg-secondary leading-relaxed">
+                  {group.items.join(", ")}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-fg-secondary pt-2">
+            <strong className="font-semibold text-fg">Problem solving:</strong>{" "}
+            100+ coding problems solved on LeetCode (Data Structures &amp;
+            Algorithms).
+          </p>
+        </section>
+
+        <section className="space-y-5 pt-8 border-t border-borderc">
+          <h2 className="text-xl font-bold text-fg">Education</h2>
+          <div className="space-y-5">
+            {education.map((edu) => (
+              <div
+                key={edu.institution}
+                className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1"
+              >
+                <div>
+                  <h3 className="text-base font-semibold text-fg">
+                    {edu.institution}
+                  </h3>
+                  <p className="text-sm text-fg-secondary">
+                    {edu.degree}, {edu.score}
+                  </p>
+                </div>
+                <p className="text-sm text-fg-muted">
+                  {edu.duration}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-5 pt-8 border-t border-borderc">
+          <h2 className="text-xl font-bold text-fg">Certifications</h2>
+          <ul className="divide-y divide-borderc">
+            {certifications.map((cert) => (
+              <li
+                key={cert.title}
+                className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm"
+              >
+                <span className="font-medium text-fg">{cert.title}</span>
+                <span className="text-fg-muted">{cert.issuer}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </section>
+  );
+}

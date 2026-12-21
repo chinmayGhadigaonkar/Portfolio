@@ -1,46 +1,59 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: ["class"],
-  content: [
-    "./pages/**/*.{js,jsx}",
-    "./components/**/*.{js,jsx}",
-    "./app/**/*.{js,jsx}",
-    "./src/**/*.{js,jsx}",
-  ],
-  prefix: "",
+  darkMode: "class",
+  content: ["./src/**/*.{js,jsx,ts,tsx,mdx}"],
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-    },
     screens: {
+      xs: "420px",
       sm: "640px",
       md: "768px",
       lg: "1024px",
-      xl: "1200px",
+      xl: "1280px",
+      "2xl": "1440px",
     },
-    fontFamily: { primary: "var(--fontJetBrain)" },
     extend: {
       colors: {
-        primary: "#1c1c22",
-        accent: {
-          Default: "#00ff99",
-          hover: "#00e187",
+        canvas: "var(--bg)",
+        surface: {
+          DEFAULT: "var(--surface)",
+          elevated: "var(--surface-elevated)",
         },
+        borderc: {
+          DEFAULT: "var(--border)",
+          strong: "var(--border-strong)",
+        },
+        fg: {
+          DEFAULT: "var(--text)",
+          secondary: "var(--text-secondary)",
+          muted: "var(--text-muted)",
+        },
+        accent: {
+          DEFAULT: "var(--accent)",
+          btn: "var(--accent-btn)",
+          btnfg: "var(--accent-btn-fg)",
+          hover: "var(--accent-hover)",
+          soft: "var(--accent-soft)",
+        },
+        warn: "var(--amber)",
+      },
+      fontFamily: {
+        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
+        sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
+        "pulse-ring": {
+          "0%": { transform: "scale(0.95)", opacity: "0.7" },
+          "70%, 100%": { transform: "scale(2.1)", opacity: "0" },
         },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
+        "packet-flow": {
+          "0%": { strokeDashoffset: "36" },
+          "100%": { strokeDashoffset: "0" },
         },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        "pulse-ring": "pulse-ring 2s cubic-bezier(0.23, 1, 0.32, 1) infinite",
+        "packet-flow": "packet-flow 1.4s linear infinite",
       },
     },
   },
