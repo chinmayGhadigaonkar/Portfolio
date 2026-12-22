@@ -49,11 +49,26 @@ export default function ProjectDetailPage({ params }) {
     ],
   };
 
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": project.github ? "SoftwareSourceCode" : "CreativeWork",
+    name: project.title,
+    description: project.summary,
+    url: `${SITE_URL}/projects/${project.slug}`,
+    author: { "@type": "Person", name: siteConfig.name },
+    ...(project.github ? { codeRepository: project.github } : {}),
+    ...(project.stack?.length ? { keywords: project.stack.join(", ") } : {}),
+  };
+
   return (
     <article className="py-12 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
       />
 
       <div className="container-site">

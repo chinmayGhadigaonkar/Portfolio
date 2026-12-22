@@ -129,7 +129,8 @@ export default function ProjectVisual({
           alt={`${project.title}: ${project.subtitle}`}
           fill
           priority={priority}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 680px"
+          decoding="async"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"
           className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       ) : (

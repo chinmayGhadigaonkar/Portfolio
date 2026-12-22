@@ -216,7 +216,7 @@ export const projects = [
     role: "Creator & Full Stack Engineer",
     context: "Personal Flagship Project",
     featured: true,
-    image: "/image/slackClone.png",
+    image: "/image/slackClone.webp",
     schematic: null,
     summary:
       "A Slack-style collaboration platform architected as a Turborepo monorepo with Socket.IO real-time channels and DMs, rich-text document editing, role-based access, Redis rate limiting, BullMQ invite queues, GCP media storage, and Better Auth.",
@@ -262,7 +262,7 @@ export const projects = [
     role: "Creator",
     context: "Applied AI Project",
     featured: true,
-    image: "/image/multiReasearchAgent.png",
+    image: "/image/multiReasearchAgent.webp",
     schematic: null,
     summary:
       "An agentic research assistant built with Python, LangChain, Streamlit, and MistralAI that accepts any topic, orchestrates multi-step gathering and analysis, and outputs structured research reports.",
@@ -295,7 +295,7 @@ export const projects = [
     role: "Creator & Full Stack Developer",
     context: "Personal Project",
     featured: true,
-    image: "/image/EcommerceStore.png",
+    image: "/image/EcommerceStore.webp",
     schematic: null,
     summary:
       "A complete e-commerce platform built with React, Redux Toolkit, Express.js, and MongoDB featuring category filtering, cart management, paginated product endpoints, and end-to-end order processing.",
@@ -328,7 +328,7 @@ export const projects = [
     role: "Creator",
     context: "Personal Project",
     featured: false,
-    image: "/image/ChatApp.png",
+    image: "/image/ChatApp.webp",
     schematic: null,
     summary:
       "A lightweight real-time chat application with authenticated user accounts and instant bidirectional messaging via Socket.IO over Express.js and MongoDB.",
@@ -361,7 +361,7 @@ export const projects = [
     role: "Creator",
     context: "Personal Project",
     featured: false,
-    image: "/image/LernUp.png",
+    image: "/image/LernUp.webp",
     schematic: null,
     summary:
       "An interactive learning management platform built on the MERN stack uniting peer Q&A, blog articles, user profiles, and AI-assisted study chat.",
@@ -393,7 +393,7 @@ export const projects = [
     role: "Creator",
     context: "Personal Project",
     featured: false,
-    image: "/image/INoteBook.png",
+    image: "/image/INoteBook.webp",
     schematic: null,
     summary:
       "A secure cloud note-taking application with account authentication, tagged note organization, and instant full-stack CRUD synced to MongoDB.",
@@ -425,7 +425,7 @@ export const projects = [
     role: "Creator",
     context: "Frontend Craft Project",
     featured: false,
-    image: "/image/BarberShop.png",
+    image: "/image/BarberShop.webp",
     schematic: null,
     summary:
       "A sleek, responsive marketing landing page for a hair studio combining smooth navigation, bold display typography, and zero-framework performance.",

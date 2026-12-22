@@ -5,9 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import ThemeToggle from "@/components/ThemeToggle";
-import CommandPalette from "@/components/CommandPalette";
 import { siteConfig } from "@/lib/site";
+
+const CommandPalette = dynamic(() => import("@/components/CommandPalette"), {
+  ssr: false,
+});
 
 const navItems = [
   { label: "Index", href: "/" },
@@ -176,7 +180,9 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      {paletteOpen && (
+        <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      )}
     </>
   );
 }

@@ -115,6 +115,15 @@ export default function RootLayout({ children }) {
     sameAs: siteConfig.socials.map((s) => s.url),
   };
 
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: `${siteConfig.name} · ${siteConfig.role}`,
+    url: SITE_URL,
+    description: siteConfig.description,
+    author: { "@type": "Person", name: siteConfig.name },
+  };
+
   return (
     <html
       lang="en"
@@ -135,6 +144,10 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
 
         <ThemeProvider>
