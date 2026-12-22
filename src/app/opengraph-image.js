@@ -12,14 +12,14 @@ export default function OpenGraphImage() {
         style={{
           width: "100%",
           height: "100%",
-          backgroundColor: "#09090B",
-          color: "#FAFAFA",
+          backgroundColor: "#F2EFE8",
+          color: "#171614",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          fontFamily: "sans-serif",
-          borderTop: "6px solid #2DD4BF",
+          fontFamily: "Georgia, serif",
+          borderTop: "8px solid #1A48B8",
         }}
       >
         <div
@@ -28,37 +28,41 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
             alignItems: "center",
             fontSize: 22,
-            color: "#9A9AA6",
+            color: "#635F56",
+            fontFamily: "sans-serif",
+            borderBottom: "1px solid #D2CCC0",
+            paddingBottom: 20,
           }}
         >
-          <div style={{ color: "#2DD4BF", fontWeight: 700 }}>
-            &lt;/&gt; chinmay.dev
+          <div style={{ color: "#171614", fontWeight: 600 }}>
+            Chinmay Ghadigaonkar
           </div>
-          <div>Mumbai, India</div>
+          <div>Full Stack Developer · Mumbai, India</div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div
             style={{
               fontSize: 78,
-              fontWeight: 800,
+              fontWeight: 500,
               lineHeight: 1.02,
-              letterSpacing: -3,
-              color: "#FAFAFA",
+              letterSpacing: -2.5,
+              color: "#171614",
             }}
           >
-            Chinmay Ghadigaonkar
+            Software that holds up in production.
           </div>
           <div
             style={{
-              fontSize: 30,
-              color: "#C4C4CC",
-              maxWidth: 900,
-              lineHeight: 1.38,
+              fontSize: 28,
+              color: "#47443D",
+              maxWidth: 880,
+              lineHeight: 1.4,
+              fontFamily: "sans-serif",
             }}
           >
-            Full Stack Developer engineering scalable Next.js apps, real-time
-            Socket.IO backends, Redis-cached ERPs, and offline-first systems.
+            Offline compliance tools, Redis-backed ERPs, and real-time
+            collaboration systems built with Next.js, TypeScript, and PostgreSQL.
           </div>
         </div>
 
@@ -66,10 +70,11 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             gap: 28,
-            fontSize: 20,
-            color: "#2DD4BF",
-            borderTop: "1px solid #26262C",
-            paddingTop: 26,
+            fontSize: 19,
+            color: "#1A48B8",
+            borderTop: "1px solid #D2CCC0",
+            paddingTop: 24,
+            fontFamily: "sans-serif",
           }}
         >
           <span>Next.js</span>

@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import CommandPalette from "@/components/CommandPalette";
 import { siteConfig } from "@/lib/site";
 
 const navItems = [
-  { label: "Home", href: "/" },
+  { label: "Index", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/contact" },
@@ -51,70 +51,69 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-canvas/75 backdrop-blur-xl border-b border-borderc/80">
-        <div className="container-site h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 w-full bg-canvas/90 backdrop-blur-md border-b border-borderc">
+        <div className="container-site h-14 sm:h-16 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="font-display text-lg font-bold tracking-tight text-fg whitespace-nowrap inline-flex items-center gap-1.5 hover:text-accent transition-colors"
+            className="font-display text-[19px] sm:text-xl font-medium tracking-[-0.015em] text-fg whitespace-nowrap hover:text-accent transition-colors"
           >
-            <span className="font-mono text-accent text-sm">&lt;/&gt;</span>
-            <span>chinmay</span>
-            <span className="text-fg-muted font-normal hidden sm:inline">.dev</span>
+            Chinmay Ghadigaonkar
           </Link>
 
-          <nav
-            aria-label="Primary"
-            className="hidden md:flex items-center gap-1 p-1 rounded-full border border-borderc bg-surface/80"
-          >
-            {navItems.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`relative px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
-                    active ? "text-accent-btnfg" : "text-fg-secondary hover:text-fg"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-pill-active"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-accent-btn"
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setPaletteOpen(true)}
-              aria-label="Open command palette"
-              className="btn-press hidden sm:inline-flex items-center gap-2 px-3 h-9 rounded-full border border-borderc bg-surface-elevated text-fg-secondary hover:border-accent/60 hover:text-fg text-xs"
+          <div className="flex items-center gap-6 lg:gap-8">
+            <nav
+              aria-label="Primary"
+              className="hidden md:flex items-center gap-6 lg:gap-7"
             >
-              <Search className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden lg:inline">Search</span>
-              <kbd className="font-mono text-[10px] text-fg-muted border border-borderc px-1.5 py-0.5 rounded">
-                ⌘K
-              </kbd>
-            </button>
+              {navItems.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`relative py-1 text-[13.5px] whitespace-nowrap transition-colors ${
+                      active
+                        ? "text-fg font-medium"
+                        : "text-fg-secondary hover:text-fg"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                        className="absolute left-0 right-0 -bottom-[3px] h-[1.5px] bg-accent"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
 
-            <ThemeToggle />
+            <div className="flex items-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                aria-label="Open command palette"
+                className="btn-press hidden sm:inline-flex items-center gap-1.5 px-2.5 h-8 border border-borderc bg-surface hover:border-borderc-strong text-fg-secondary hover:text-fg font-mono text-[11px] rounded-[2px]"
+              >
+                <span>Jump</span>
+                <kbd className="text-fg-muted">⌘K</kbd>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setOpen((prev) => !prev)}
-              aria-expanded={open}
-              aria-controls="mobile-nav-drawer"
-              aria-label={open ? "Close menu" : "Open menu"}
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-borderc bg-surface-elevated text-fg"
-            >
-              {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
+              <ThemeToggle />
+
+              <button
+                type="button"
+                onClick={() => setOpen((prev) => !prev)}
+                aria-expanded={open}
+                aria-controls="mobile-nav-drawer"
+                aria-label={open ? "Close menu" : "Open menu"}
+                className="md:hidden inline-flex items-center justify-center w-8 h-8 border border-borderc bg-surface text-fg rounded-[2px]"
+              >
+                {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -126,57 +125,47 @@ export default function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="fixed inset-0 top-16 z-30 bg-canvas md:hidden flex flex-col justify-between p-6 overflow-y-auto border-t border-borderc"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 top-14 z-30 bg-canvas md:hidden flex flex-col justify-between p-6 overflow-y-auto border-t border-borderc"
           >
-            <nav aria-label="Mobile" className="flex flex-col gap-2">
-              {navItems.map((item, idx) => {
+            <nav aria-label="Mobile" className="divide-y divide-borderc border-y border-borderc">
+              {navItems.map((item) => {
                 const active = isActive(item.href);
                 return (
-                  <motion.div
+                  <Link
                     key={item.href}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.04, duration: 0.2 }}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={`py-4 flex items-center justify-between font-display text-3xl tracking-[-0.015em] ${
+                      active ? "text-accent italic" : "text-fg hover:text-accent"
+                    }`}
                   >
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className={`px-4 py-3.5 rounded-xl flex items-center justify-between font-display text-2xl font-bold ${
-                        active
-                          ? "bg-accent-soft text-accent border border-accent/30"
-                          : "text-fg hover:bg-surface"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <span className="font-mono text-xs text-fg-muted">
-                        0{idx + 1}
-                      </span>
-                    </Link>
-                  </motion.div>
+                    <span>{item.label}</span>
+                    <span className="font-mono text-xs text-fg-muted">→</span>
+                  </Link>
                 );
               })}
             </nav>
 
-            <div className="pt-6 border-t border-borderc space-y-4">
+            <div className="pt-6 space-y-5">
               <a
                 href={siteConfig.resumePath}
                 download="Chinmay_Resume.pdf"
-                className="w-full inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-accent-btn text-accent-btnfg text-sm font-semibold"
+                className="w-full inline-flex items-center justify-center px-5 py-3 bg-accent-btn text-accent-btnfg hover:bg-accent-hover text-sm font-medium rounded-[2px] transition-colors"
               >
                 Download Resume PDF
               </a>
-              <div className="flex flex-wrap gap-5 font-mono text-xs text-fg-secondary">
+              <div className="flex flex-wrap gap-6 text-sm text-fg-secondary">
                 {siteConfig.socials.map((s) => (
                   <a
                     key={s.name}
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-accent"
+                    className="editorial-link"
                   >
                     {s.name} ↗
                   </a>

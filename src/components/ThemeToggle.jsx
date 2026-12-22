@@ -13,31 +13,31 @@ export default function ThemeToggle({ className = "" }) {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Light mode" : "Dark mode"}
-      className={`btn-press relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-borderc bg-surface-elevated text-fg hover:border-accent/60 hover:text-accent ${className}`}
+      title={isDark ? "Paper mode" : "Blueprint dark mode"}
+      className={`btn-press relative inline-flex items-center justify-center w-8 h-8 rounded-[2px] border border-borderc bg-surface text-fg hover:border-borderc-strong hover:text-accent ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
-        {mounted && !isDark ? (
+        {mounted && isDark ? (
           <motion.span
-            key="moon"
-            initial={{ rotate: 50, opacity: 0, scale: 0.75 }}
-            animate={{ rotate: 0, opacity: 1, scale: 1 }}
-            exit={{ rotate: -50, opacity: 0, scale: 0.75 }}
-            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+            key="sun"
+            initial={{ opacity: 0, rotate: -25 }}
+            animate={{ opacity: 1, rotate: 0 }}
+            exit={{ opacity: 0, rotate: 25 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="inline-flex"
           >
-            <Moon className="w-4 h-4" aria-hidden="true" />
+            <Sun className="w-3.5 h-3.5" aria-hidden="true" />
           </motion.span>
         ) : (
           <motion.span
-            key="sun"
-            initial={{ rotate: -50, opacity: 0, scale: 0.75 }}
-            animate={{ rotate: 0, opacity: 1, scale: 1 }}
-            exit={{ rotate: 50, opacity: 0, scale: 0.75 }}
-            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+            key="moon"
+            initial={{ opacity: 0, rotate: 25 }}
+            animate={{ opacity: 1, rotate: 0 }}
+            exit={{ opacity: 0, rotate: -25 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="inline-flex"
           >
-            <Sun className="w-4 h-4" aria-hidden="true" />
+            <Moon className="w-3.5 h-3.5" aria-hidden="true" />
           </motion.span>
         )}
       </AnimatePresence>

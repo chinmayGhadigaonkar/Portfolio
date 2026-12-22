@@ -9,10 +9,10 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="py-12 sm:py-20">
+    <section className="py-14 sm:py-20">
       <div className="container-site">
         <div className="max-w-2xl space-y-3 mb-12">
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-fg">
+          <h1 className="font-display font-optical text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-fg">
             Contact
           </h1>
           <p className="text-base sm:text-[17px] text-fg-secondary leading-relaxed">

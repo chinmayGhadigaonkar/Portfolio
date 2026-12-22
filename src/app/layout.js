@@ -1,30 +1,29 @@
-import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { MotionProvider, ScrollProgressBar } from "@/components/MotionPrimitives";
-import CustomCursor from "@/components/CustomCursor";
 import { SITE_URL, siteConfig } from "@/lib/site";
 
-const spaceGrotesk = Space_Grotesk({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  variable: "--font-plex-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -71,23 +70,23 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFB" },
+    { media: "(prefers-color-scheme: light)", color: "#F2EFE8" },
+    { media: "(prefers-color-scheme: dark)", color: "#121110" },
   ],
 };
 
-// Default to Dark Mode unless user explicitly chose Light Mode
+// Default to Editorial Daylight (Light Mode) unless user explicitly chose Dark Mode
 const themeInitScript = `
 (function() {
   try {
     var saved = localStorage.getItem('theme');
-    if (saved === 'light') {
-      document.documentElement.classList.remove('dark');
-    } else {
+    if (saved === 'dark') {
       document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
     }
   } catch (e) {
-    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('dark');
   }
 })();
 `;
@@ -120,7 +119,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`dark ${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -128,7 +127,7 @@ export default function RootLayout({ children }) {
       <body className="font-sans bg-canvas text-fg min-h-screen flex flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accent-btn focus:text-accent-btnfg focus:text-sm focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-accent-btn focus:text-accent-btnfg focus:text-sm focus:font-medium"
         >
           Skip to main content
         </a>
@@ -140,7 +139,6 @@ export default function RootLayout({ children }) {
 
         <ThemeProvider>
           <MotionProvider>
-            <CustomCursor />
             <ScrollProgressBar />
             <Navbar />
             <main id="main-content" className="flex-1 w-full">

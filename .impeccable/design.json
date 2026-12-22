@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T00:22:00+05:30",
+  "title": "Design System: Chinmay Ghadigaonkar Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "prussian-cobalt": {
+        "role": "primary",
+        "displayName": "Prussian Cobalt",
+        "canonical": "#1a48b8",
+        "tonalRamp": [
+          "#0a1940",
+          "#102866",
+          "#16388f",
+          "#1a48b8",
+          "#3563d1",
+          "#5c86e8",
+          "#9bb8f5",
+          "#e2ebfd"
+        ]
+      },
+      "cobalt-dark": {
+        "role": "primary",
+        "displayName": "Cobalt Dark",
+        "canonical": "#84aeff",
+        "tonalRamp": [
+          "#0f1d3d",
+          "#1b336b",
+          "#294c9c",
+          "#3e69cc",
+          "#5e89eb",
+          "#84aeff",
+          "#b5ceff",
+          "#e8f0ff"
+        ]
+      },
+      "cobalt-luminous": {
+        "role": "primary",
+        "displayName": "Cobalt Luminous",
+        "canonical": "#7ba4ff",
+        "tonalRamp": [
+          "#0e1a36",
+          "#192e60",
+          "#264690",
+          "#3a62c4",
+          "#5983e6",
+          "#7ba4ff",
+          "#aec8ff",
+          "#e6eeff"
+        ]
+      },
+      "cobalt-wash": {
+        "role": "primary",
+        "displayName": "Cobalt Wash",
+        "canonical": "rgba(26, 72, 184, 0.08)",
+        "tonalRamp": [
+          "#0f2459",
+          "#173785",
+          "#1a48b8",
+          "#3d68cc",
+          "#688ee0",
+          "#9ab5ed",
+          "#ccd9f7",
+          "#eff4fd"
+        ]
+      },
+      "archival-linen": {
+        "role": "neutral",
+        "displayName": "Archival Linen",
+        "canonical": "#f2efe8",
+        "tonalRamp": [
+          "#262420",
+          "#454139",
+          "#666156",
+          "#888276",
+          "#aba598",
+          "#ccc6ba",
+          "#e8e3d9",
+          "#f7f5f0"
+        ]
+      },
+      "folio-sheet": {
+        "role": "neutral",
+        "displayName": "Folio Sheet",
+        "canonical": "#faf8f4",
+        "tonalRamp": [
+          "#272522",
+          "#47443e",
+          "#69645b",
+          "#8d877c",
+          "#b0aba0",
+          "#d1ccc3",
+          "#edeae3",
+          "#fcfbf9"
+        ]
+      },
+      "linen-recessed": {
+        "role": "neutral",
+        "displayName": "Linen Recessed",
+        "canonical": "#e8e3d8",
+        "tonalRamp": [
+          "#24221d",
+          "#413d34",
+          "#605a4d",
+          "#817a69",
+          "#a39c8b",
+          "#c5beb0",
+          "#e3ddd1",
+          "#f4f1ea"
+        ]
+      },
+      "graphite-rule": {
+        "role": "neutral",
+        "displayName": "Graphite Rule",
+        "canonical": "#d2ccc0",
+        "tonalRamp": [
+          "#23211d",
+          "#3f3c35",
+          "#5c584e",
+          "#7a7569",
+          "#9b9587",
+          "#bbb5a8",
+          "#dad5cb",
+          "#f2f0ec"
+        ]
+      },
+      "graphite-strong": {
+        "role": "neutral",
+        "displayName": "Graphite Strong",
+        "canonical": "#9c9587",
+        "tonalRamp": [
+          "#1f1d19",
+          "#38342e",
+          "#524d44",
+          "#6e685d",
+          "#8b8577",
+          "#aca698",
+          "#cfc9be",
+          "#efede8"
+        ]
+      },
+      "india-ink": {
+        "role": "neutral",
+        "displayName": "India Ink",
+        "canonical": "#171614",
+        "tonalRamp": [
+          "#171614",
+          "#2a2824",
+          "#403d37",
+          "#5a564e",
+          "#79746b",
+          "#9d988f",
+          "#c9c5bd",
+          "#f1efeb"
+        ]
+      },
+      "charcoal-secondary": {
+        "role": "neutral",
+        "displayName": "Charcoal Secondary",
+        "canonical": "#47443d",
+        "tonalRamp": [
+          "#1d1b18",
+          "#322f2a",
+          "#47443d",
+          "#625e55",
+          "#817c72",
+          "#a6a197",
+          "#cecac2",
+          "#f1f0ec"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#635f56",
+        "tonalRamp": [
+          "#1e1c19",
+          "#36332e",
+          "#4e4b43",
+          "#635f56",
+          "#847f75",
+          "#a9a59b",
+          "#d0cdc6",
+          "#f2f0ed"
+        ]
+      },
+      "charcoal-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#121110",
+        "tonalRamp": [
+          "#121110",
+          "#252321",
+          "#3a3734",
+          "#534f4b",
+          "#726e69",
+          "#97938e",
+          "#c5c2be",
+          "#f0efed"
+        ]
+      },
+      "charcoal-surface": {
+        "role": "neutral",
+        "displayName": "Charcoal Surface",
+        "canonical": "#191816",
+        "tonalRamp": [
+          "#191816",
+          "#2c2a26",
+          "#423f3a",
+          "#5c5851",
+          "#7c776f",
+          "#a09b93",
+          "#cbcac5",
+          "#f1f0ee"
+        ]
+      },
+      "charcoal-elevated": {
+        "role": "neutral",
+        "displayName": "Charcoal Elevated",
+        "canonical": "#23211e",
+        "tonalRamp": [
+          "#1b1917",
+          "#2e2b27",
+          "#45413b",
+          "#605b53",
+          "#807a70",
+          "#a49f96",
+          "#cec9c2",
+          "#f2f0ec"
+        ]
+      },
+      "charcoal-rule": {
+        "role": "neutral",
+        "displayName": "Charcoal Rule",
+        "canonical": "#2e2c28",
+        "tonalRamp": [
+          "#1a1916",
+          "#2e2c28",
+          "#45423c",
+          "#605c54",
+          "#7f7a71",
+          "#a39f96",
+          "#ccc9c2",
+          "#f2f0ed"
+        ]
+      },
+      "charcoal-rule-strong": {
+        "role": "neutral",
+        "displayName": "Charcoal Rule Strong",
+        "canonical": "#49453f",
+        "tonalRamp": [
+          "#1c1a17",
+          "#322f2b",
+          "#49453f",
+          "#645f57",
+          "#837e75",
+          "#a7a299",
+          "#cfcbc4",
+          "#f2f0ed"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Paper Ink",
+        "canonical": "#f0ede6",
+        "tonalRamp": [
+          "#252421",
+          "#44413b",
+          "#646057",
+          "#868175",
+          "#a9a396",
+          "#cac4b9",
+          "#e6e2d8",
+          "#f6f4f0"
+        ]
+      },
+      "paper-secondary": {
+        "role": "neutral",
+        "displayName": "Paper Secondary",
+        "canonical": "#bbb6ab",
+        "tonalRamp": [
+          "#22201d",
+          "#3c3933",
+          "#58544c",
+          "#767166",
+          "#989286",
+          "#bbb6ab",
+          "#d9d5cc",
+          "#f3f1ed"
+        ]
+      },
+      "paper-muted": {
+        "role": "neutral",
+        "displayName": "Paper Muted",
+        "canonical": "#918c82",
+        "tonalRamp": [
+          "#1f1e1b",
+          "#373530",
+          "#514e47",
+          "#6e6960",
+          "#918c82",
+          "#b3afa6",
+          "#d4d1ca",
+          "#f2f1ee"
+        ]
+      },
+      "plate-slate": {
+        "role": "neutral",
+        "displayName": "Plate Slate",
+        "canonical": "#151923",
+        "tonalRamp": [
+          "#151923",
+          "#232a3b",
+          "#354059",
+          "#4b597b",
+          "#68789e",
+          "#919eb8",
+          "#c2cad9",
+          "#eceff4"
+        ]
+      },
+      "plate-slate-dark": {
+        "role": "neutral",
+        "displayName": "Plate Slate Dark",
+        "canonical": "#181c24",
+        "tonalRamp": [
+          "#181c24",
+          "#272d3a",
+          "#3a4355",
+          "#515d76",
+          "#6f7b96",
+          "#96a0b5",
+          "#c5cbd8",
+          "#edf0f5"
+        ]
+      },
+      "plate-surface": {
+        "role": "neutral",
+        "displayName": "Plate Surface",
+        "canonical": "#1d2230",
+        "tonalRamp": [
+          "#1d2230",
+          "#2d354a",
+          "#414c69",
+          "#59678b",
+          "#7785a6",
+          "#9da7bf",
+          "#c9cfdd",
+          "#eef0f5"
+        ]
+      },
+      "plate-border-dark": {
+        "role": "neutral",
+        "displayName": "Plate Border Dark",
+        "canonical": "#343c4d",
+        "tonalRamp": [
+          "#191d26",
+          "#282f3e",
+          "#343c4d",
+          "#505c75",
+          "#6e7a95",
+          "#96a0b5",
+          "#c6cbd8",
+          "#eef0f5"
+        ]
+      },
+      "plate-muted": {
+        "role": "neutral",
+        "displayName": "Plate Muted",
+        "canonical": "#98a0b2",
+        "tonalRamp": [
+          "#1c2029",
+          "#323847",
+          "#4a5369",
+          "#65718c",
+          "#838ea8",
+          "#98a0b2",
+          "#c8cdd9",
+          "#eff1f5"
+        ]
+      },
+      "ochre-warn": {
+        "role": "semantic",
+        "displayName": "Ochre Warn",
+        "canonical": "#9a4d0f",
+        "tonalRamp": [
+          "#331904",
+          "#5c2e08",
+          "#80400c",
+          "#9a4d0f",
+          "#c26c24",
+          "#db914f",
+          "#ecc094",
+          "#faefe3"
+        ]
+      },
+      "ochre-dark": {
+        "role": "semantic",
+        "displayName": "Ochre Dark",
+        "canonical": "#e5a95d",
+        "tonalRamp": [
+          "#38240c",
+          "#613f16",
+          "#8c5c22",
+          "#b37933",
+          "#cf9146",
+          "#e5a95d",
+          "#f0cb99",
+          "#fcf2e6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name masthead (h1) in Newsreader variable optical serif."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary section headings and subpage h1 titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project spread titles and StackFlow layer headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero editorial positioning statement with italic emphasis phrase."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading prose, project summaries, and experience descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation links, buttons, underlined editorial actions, and table headings."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code snippets, tabular years, layer counters, shortcut badges, and inline stack lists."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog-overlay",
+        "value": "0 24px 60px -24px rgba(0, 0, 0, 0.35)",
+        "purpose": "Transient ⌘K command palette dialog floating above backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Shared editorial deceleration curve across nav underlines, tabs, and entrances."
+      },
+      {
+        "name": "scroll-progress",
+        "value": "spring(stiffness: 240, damping: 32, restDelta: 0.001)",
+        "purpose": "Top 2px Prussian cobalt reading progress rule."
+      },
+      {
+        "name": "stackflow-progress",
+        "value": "spring(stiffness: 180, damping: 30, restDelta: 0.0005)",
+        "purpose": "Scroll-synced cobalt progress bar on the StackFlow specification sheet."
+      },
+      {
+        "name": "color-transition",
+        "value": "180ms–220ms ease",
+        "purpose": "Border, underline, theme surface, and hover color transitions."
+      },
+      {
+        "name": "media-hover-scale",
+        "value": "transform 500ms ease-out scale(1.03)",
+        "purpose": "Subtle inner screenshot settle on project visual hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "420px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main rectangular CTA that shifts from ink fill to Prussian cobalt on hover.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\"><span>Explore projects</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 2px; background: var(--accent-btn, #171614); color: var(--accent-btn-fg, #faf8f4); font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 180ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--accent-hover, #1a48b8); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #1a48b8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Utility Button",
+      "kind": "button",
+      "refersTo": "button-utility",
+      "description": "Compact sharp-cornered header control for the command palette trigger and theme toggle.",
+      "html": "<button type=\"button\" class=\"ds-btn-utility\"><span>Jump</span><kbd class=\"ds-kbd\">⌘K</kbd></button>",
+      "css": ".ds-btn-utility { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 2px; border: 1px solid var(--border, #d2ccc0); background: var(--surface, #faf8f4); color: var(--text-secondary, #47443d); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; cursor: pointer; transition: border-color 180ms ease, color 180ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-kbd { color: var(--text-muted, #635f56); } .ds-btn-utility:hover { border-color: var(--border-strong, #9c9587); color: var(--text, #171614); } .ds-btn-utility:active { transform: translateY(1px); } .ds-btn-utility:focus-visible { outline: 2px solid var(--accent, #1a48b8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Editorial Underlined Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Inline secondary action link with a subtle bottom rule turning Prussian cobalt on hover.",
+      "html": "<a href=\"#\" class=\"ds-editorial-link\"><span>Read case study</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-editorial-link { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; font-weight: 500; color: var(--accent, #1a48b8); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent, #1a48b8) 40%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 180ms ease; } .ds-editorial-link:hover { text-decoration-color: var(--accent, #1a48b8); } .ds-editorial-link:focus-visible { outline: 2px solid var(--accent, #1a48b8); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Minimal hairline-ruled navigation bar with a sliding 1.5px cobalt active underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a href=\"#\" class=\"ds-nav-item ds-nav-active\">Index</a><a href=\"#\" class=\"ds-nav-item\">Projects</a><a href=\"#\" class=\"ds-nav-item\">Resume</a><a href=\"#\" class=\"ds-nav-item\">Contact</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: 24px; padding: 12px 20px; background: var(--bg, #f2efe8); border-bottom: 1px solid var(--border, #d2ccc0); font-family: 'IBM Plex Sans', system-ui, sans-serif; } .ds-nav-item { position: relative; padding: 4px 0; font-size: 13.5px; color: var(--text-secondary, #47443d); text-decoration: none; transition: color 180ms ease; } .ds-nav-item:hover { color: var(--text, #171614); } .ds-nav-active { color: var(--text, #171614); font-weight: 500; } .ds-nav-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: var(--accent, #1a48b8); } .ds-nav-item:focus-visible { outline: 2px solid var(--accent, #1a48b8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Form Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Sharp 2px text input with strong 1px hairline border and cobalt focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email</span><input type=\"email\" class=\"ds-input\" placeholder=\"you@example.com\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Sans', system-ui, sans-serif; max-width: 320px; } .ds-field-label { font-size: 14px; font-weight: 500; color: var(--text, #171614); } .ds-input { width: 100%; padding: 10px 14px; border-radius: 2px; border: 1px solid var(--border-strong, #9c9587); background: var(--surface, #faf8f4); color: var(--text, #171614); font-size: 14px; transition: border-color 180ms ease, box-shadow 180ms ease; } .ds-input::placeholder { color: var(--text-muted, #635f56); } .ds-input:focus-visible { outline: none; border-color: var(--accent, #1a48b8); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #1a48b8) 18%, transparent); }"
+    },
+    {
+      "name": "Blueprint Technical Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "Dark archival plate framing code specimens and private system schematics.",
+      "html": "<div class=\"ds-plate\"><div class=\"ds-plate-head\"><span>client.pattern.ts</span><span class=\"ds-plate-tag\">production</span></div><pre class=\"ds-plate-code\"><code>const { data } = useQuery({\n  queryKey: [\"erp\", \"admissions\"],\n  staleTime: 60_000,\n});</code></pre></div>",
+      "css": ".ds-plate { border-radius: 2px; border: 1px solid var(--plate-border, rgba(234, 231, 224, 0.14)); background: var(--plate-bg, #151923); color: var(--plate-fg, #eae7e0); overflow: hidden; font-family: 'IBM Plex Mono', ui-monospace, monospace; max-width: 380px; } .ds-plate-head { display: flex; justify-content: space-between; padding: 10px 16px; background: var(--plate-surface, #1d2230); border-bottom: 1px solid var(--plate-border, rgba(234, 231, 224, 0.14)); font-size: 11px; color: var(--plate-muted, #98a0b2); } .ds-plate-tag { color: var(--plate-accent, #7ba4ff); } .ds-plate-code { margin: 0; padding: 18px 20px; font-size: 11.5px; line-height: 1.7; overflow-x: auto; }"
+    },
+    {
+      "name": "Impact Ledger Cell",
+      "kind": "custom",
+      "refersTo": "nav-link",
+      "description": "Open hairline-divided metric cell rendering GitHub and LeetCode stats in Newsreader tabular figures.",
+      "html": "<div class=\"ds-ledger-cell\"><div class=\"ds-ledger-num\">814</div><div class=\"ds-ledger-label\">GitHub contributions</div><div class=\"ds-ledger-detail\">Last 12 months</div></div>",
+      "css": ".ds-ledger-cell { padding: 24px 28px; background: var(--surface, #faf8f4); border-right: 1px solid var(--border, #d2ccc0); max-width: 240px; } .ds-ledger-num { font-family: 'Newsreader', Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text, #171614); } .ds-ledger-label { margin-top: 8px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13.5px; font-weight: 500; color: var(--text, #171614); } .ds-ledger-detail { margin-top: 2px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12px; color: var(--text-muted, #635f56); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Monograph",
+    "overview": "This portfolio treats software engineering work as a calm, print-inspired technical folio rather than a glowing SaaS template. Warm archival linen pages, optical serif headlines, rational grotesque body text, and crisp 1px horizontal and vertical rules give the interface the authority of a carefully typeset engineering manual. Color stays disciplined: monochrome ink handles reading hierarchy while Prussian cobalt marks navigation state, data highlights, and interactive affordances.\n\nDark mode preserves the same editorial warmth instead of collapsing into neon-on-navy. Shifting from archival linen to warm charcoal ink keeps text, rules, and surfaces harmonious, while slightly elevated slate-navy technical plates keep code samples and blueprint schematics clearly framed against the canvas. Every common AI portfolio trope — fake macOS terminal windows, floating particle canvases, glowing borders, custom cursor halos, 3D tilt cards, pill tag soup, and repeating buzzword marquees — is intentionally excluded.",
+    "keyCharacteristics": [
+      "Light-first Editorial Daylight palette paired with a harmonized warm Charcoal Ink dark mode.",
+      "Optical serif display voice (`Newsreader`, upright and italic) paired with `IBM Plex Sans` and `IBM Plex Mono`.",
+      "Flat tonal layering divided by crisp 1px hairline rules and sharp 2px corners rather than drop shadows.",
+      "Cobalt reserved strictly for interactive state, active rules, links, and quantitative callouts.",
+      "Dedicated dark blueprint plates (`plate-*`) isolating code snippets and system schematics from editorial prose."
+    ],
+    "rules": [
+      {
+        "name": "The One Cobalt Rule",
+        "body": "Spend Prussian cobalt strictly on active state, links, underlines, scroll progress, and key ledger labels; never tint backgrounds or decorative borders wholesale.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm-with-Warm Rule",
+        "body": "Light mode pairs warm archival linen with warm graphite rules; dark mode must use warm charcoal ink (`#121110`) rather than cold navy-slate so ink tones stay coherent across both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Selection Contrast Rule",
+        "body": "Bind text selection foreground to `--selection-fg` (`#faf8f4` in light mode, `#121110` in dark mode) so highlighted copy always clears WCAG AA contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Before Shadow Rule",
+        "body": "Separate peers and sections with 1px solid borders or subtle solid surface shifts (`bg-surface`), never translucent haze bands (`bg-surface/50`) or box shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Framed Plate Rule",
+        "body": "Give dark blueprint plates (`AviationPreview`, `ErpPreview`, code specimens) an explicit `#343c4d` border in dark mode so they read as intentional technical figures rather than recessed holes.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use `Newsreader` (with `font-optical-sizing: auto`) for display headings, section titles, and italic lead phrases, paired with `IBM Plex Sans` for body copy and `IBM Plex Mono` strictly for code, tabular dates, and inline metadata.",
+      "Do preserve `2px` sharp radii across buttons, inputs, dialogs, and visual frames, reserving `9999px` solely for the portrait avatar.",
+      "Do keep below-the-fold copy visible by default (`opacity: 1`) rather than gating readability behind `whileInView` fade-from-zero animations.",
+      "Do use solid `bg-surface` bands and `1px` `--border` hairline rules to separate sections across both Archival Linen (`#f2efe8`) and Charcoal Ink (`#121110`) themes.",
+      "Do honor `prefers-reduced-motion` across counters, progress bars, and `StackFlow` scroll pinning.",
+      "Do label illustrative timings clearly inside interactive demos (`ErpPreview`) and keep private company projects free of fabricated links or screenshots."
+    ],
+    "donts": [
+      "Don't introduce glowing halos, 3D card tilts, fake macOS terminal windows, particle constellation canvases, custom cursor rings, or repeating buzzword marquees.",
+      "Don't add pill-shaped tags or rounded-2xl card borders around skills, project summaries, or experience rows; use `divide-y` hairline rows or inline dot/comma-separated text.",
+      "Don't place kickers, eyebrows, or `// comment` labels above headings.",
+      "Don't revert dark mode to cold navy-slate with warm beige text or hardcode old cyan/vermilion hex values; always use `:root` / `.dark` semantic CSS variables.",
+      "Don't use translucent `bg-surface/50` wrappers over the canvas where solid `bg-surface` gives clearer elevation separation."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "36c8995cf4dd59dbe042a5c2adf698bd8c69caee338c905a2189ea390edddb61"
+  }
+}

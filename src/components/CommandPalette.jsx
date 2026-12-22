@@ -41,7 +41,7 @@ export default function CommandPalette({ open, onClose }) {
       {
         id: "home",
         group: "Pages",
-        label: "Home",
+        label: "Index",
         icon: Home,
         run: () => router.push("/"),
       },
@@ -69,7 +69,7 @@ export default function CommandPalette({ open, onClose }) {
       {
         id: "theme",
         group: "Actions",
-        label: theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
+        label: theme === "dark" ? "Switch to paper mode" : "Switch to dark mode",
         icon: theme === "dark" ? Sun : Moon,
         run: () => toggleTheme(),
       },
@@ -132,11 +132,11 @@ export default function CommandPalette({ open, onClose }) {
       aria-modal="true"
       aria-label="Command palette"
       onClick={onClose}
-      className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
+      className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-[2px] flex items-start justify-center pt-[12vh] px-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl border border-borderc-strong bg-surface text-fg shadow-2xl overflow-hidden"
+        className="w-full max-w-lg rounded-[2px] border border-borderc-strong bg-surface text-fg shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)] overflow-hidden"
       >
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-borderc">
           <Search className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
@@ -148,14 +148,14 @@ export default function CommandPalette({ open, onClose }) {
             placeholder="Jump to a page, project, or action..."
             className="w-full bg-transparent text-sm text-fg placeholder:text-fg-muted focus:outline-none"
           />
-          <kbd className="hidden sm:inline-block px-2 py-0.5 rounded border border-borderc font-mono text-[10px] text-fg-muted">
+          <kbd className="hidden sm:inline-block px-1.5 py-0.5 border border-borderc font-mono text-[10px] text-fg-muted rounded-[2px]">
             ESC
           </kbd>
         </div>
 
-        <ul className="max-h-[340px] overflow-y-auto p-2 space-y-0.5">
+        <ul className="max-h-[340px] overflow-y-auto divide-y divide-borderc/60">
           {filtered.length === 0 ? (
-            <li className="px-3 py-8 text-center text-sm text-fg-muted">
+            <li className="px-4 py-8 text-center text-sm text-fg-muted">
               No matches for &ldquo;{query}&rdquo;
             </li>
           ) : (
@@ -169,7 +169,7 @@ export default function CommandPalette({ open, onClose }) {
                       item.run();
                       if (item.id !== "copy-email") onClose();
                     }}
-                    className="w-full px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 text-sm text-fg hover:bg-surface-elevated hover:text-accent transition-colors text-left"
+                    className="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-sm text-fg hover:bg-surface-elevated hover:text-accent transition-colors text-left"
                   >
                     <span className="inline-flex items-center gap-2.5 min-w-0">
                       <Icon className="w-4 h-4 text-fg-muted shrink-0" aria-hidden="true" />

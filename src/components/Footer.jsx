@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Copy } from "lucide-react";
-import { Magnetic } from "@/components/MotionPrimitives";
 import { siteConfig } from "@/lib/site";
 
 export default function Footer() {
@@ -20,72 +19,74 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-borderc bg-surface relative overflow-hidden">
-      <div className="container-site py-16 sm:py-20">
-        <div className="rounded-2xl border border-borderc bg-surface-elevated p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 dot-grid">
-          <div className="space-y-3 max-w-xl">
-            <span className="font-mono text-xs text-accent">
-              {"// ready_to_build"}
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-fg">
-              Let&apos;s ship something fast and reliable.
+    <footer className="border-t border-borderc bg-surface">
+      <div className="container-site py-16 sm:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-14 border-b border-borderc">
+          <div className="lg:col-span-7 space-y-4">
+            <h2 className="font-display font-optical text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.06] text-fg">
+              Open to full-stack roles{" "}
+              <em className="italic text-fg-secondary">in Mumbai or remote.</em>
             </h2>
-            <p className="text-[15px] text-fg-secondary leading-relaxed">
-              Open to full-stack software engineering roles in Mumbai or remote.
-              Press <kbd className="font-mono text-xs px-1.5 py-0.5 rounded border border-borderc bg-surface">⌘K</kbd> anytime to navigate.
+            <p className="text-[15px] text-fg-secondary leading-relaxed max-w-[50ch]">
+              If you&apos;re hiring an engineer who cares about schema design,
+              fast interfaces, and maintainable code, reach out directly.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Magnetic>
+          <div className="lg:col-span-5 lg:text-right space-y-4">
+            <div className="flex flex-wrap lg:justify-end items-center gap-4">
               <Link
                 href="/contact"
-                className="btn-press group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accent-btn hover:bg-accent-hover text-accent-btnfg text-sm font-semibold"
+                className="btn-press group inline-flex items-center gap-2 px-6 py-3 bg-accent-btn hover:bg-accent-hover text-accent-btnfg text-sm font-medium rounded-[2px]"
               >
-                Start a conversation
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <span>Write a message</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
-            </Magnetic>
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="btn-press inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-borderc-strong bg-surface text-fg hover:border-accent hover:text-accent text-sm font-medium"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-4 h-4 text-accent" aria-hidden="true" />
-                  Copied!
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4" aria-hidden="true" />
-                  Copy email
-                </>
-              )}
-            </button>
+
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="editorial-link inline-flex items-center gap-1.5 text-sm font-medium text-fg"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 text-accent" aria-hidden="true" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    Copy email
+                  </>
+                )}
+              </button>
+            </div>
+            <p className="font-mono text-xs text-fg-muted break-all">
+              {siteConfig.email}
+            </p>
           </div>
         </div>
 
-        <div className="pt-10 mt-10 border-t border-borderc flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-[13px]">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-fg-secondary">
-            <Link href="/" className="hover:text-accent transition-colors">Home</Link>
-            <Link href="/projects" className="hover:text-accent transition-colors">Projects</Link>
-            <Link href="/resume" className="hover:text-accent transition-colors">Resume</Link>
-            <Link href="/contact" className="hover:text-accent transition-colors">Contact</Link>
+            <Link href="/" className="editorial-link">Index</Link>
+            <Link href="/projects" className="editorial-link">Projects</Link>
+            <Link href="/resume" className="editorial-link">Resume</Link>
+            <Link href="/contact" className="editorial-link">Contact</Link>
             {siteConfig.socials.map((s) => (
               <a
                 key={s.name}
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs hover:text-accent transition-colors"
+                className="editorial-link"
               >
                 {s.name} ↗
               </a>
             ))}
           </div>
 
-          <p className="font-mono text-xs text-fg-muted">
+          <p className="font-mono text-[11.5px] text-fg-muted tabular-nums">
             © {new Date().getFullYear()} {siteConfig.name}
           </p>
         </div>

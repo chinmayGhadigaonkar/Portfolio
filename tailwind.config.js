@@ -34,26 +34,20 @@ module.exports = {
           hover: "var(--accent-hover)",
           soft: "var(--accent-soft)",
         },
+        plate: {
+          DEFAULT: "var(--plate-bg)",
+          surface: "var(--plate-surface)",
+          border: "var(--plate-border)",
+          fg: "var(--plate-fg)",
+          muted: "var(--plate-muted)",
+          accent: "var(--plate-accent)",
+        },
         warn: "var(--amber)",
       },
       fontFamily: {
-        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
-        sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
-      },
-      keyframes: {
-        "pulse-ring": {
-          "0%": { transform: "scale(0.95)", opacity: "0.7" },
-          "70%, 100%": { transform: "scale(2.1)", opacity: "0" },
-        },
-        "packet-flow": {
-          "0%": { strokeDashoffset: "36" },
-          "100%": { strokeDashoffset: "0" },
-        },
-      },
-      animation: {
-        "pulse-ring": "pulse-ring 2s cubic-bezier(0.23, 1, 0.32, 1) infinite",
-        "packet-flow": "packet-flow 1.4s linear infinite",
+        display: ["var(--font-newsreader)", "Georgia", "serif"],
+        sans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
       },
     },
   },

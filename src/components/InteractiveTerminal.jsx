@@ -48,17 +48,17 @@ export default function InteractiveTerminal() {
   const current = tabs.find((t) => t.id === activeId) || tabs[0];
 
   return (
-    <div className="rounded-2xl border border-black/15 dark:border-white/[0.09] bg-[#0D1119] text-[#E4E8F0] glass-panel overflow-hidden font-mono text-[12.5px]">
+    <div className="rounded-2xl border border-black/15 dark:border-white/[0.09] bg-[#111114] text-[#F4F4F5] glass-panel overflow-hidden font-mono text-[12.5px]">
       {/* Window Chrome */}
-      <div className="flex items-center justify-between gap-2 px-4 py-3 bg-[#141925] border-b border-white/[0.07]">
+      <div className="flex items-center justify-between gap-2 px-4 py-3 bg-[#17171B] border-b border-white/[0.07]">
         <div className="flex items-center gap-2 min-w-0">
           <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-[#A1A1AA] pl-2 truncate">
-            <Terminal className="w-3.5 h-3.5 text-[#2DD4BF]" aria-hidden="true" />
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-[#A6A6B2] pl-2 truncate">
+            <Terminal className="w-3.5 h-3.5 text-[#E86238]" aria-hidden="true" />
             chinmay@mumbai:~
           </span>
         </div>
@@ -74,14 +74,14 @@ export default function InteractiveTerminal() {
                 aria-selected={active}
                 onClick={() => setActiveId(tab.id)}
                 className={`relative px-2.5 py-1 rounded text-[11px] transition-colors ${
-                  active ? "text-[#071014] font-semibold" : "text-[#94A0B4] hover:text-white"
+                  active ? "text-[#0B0B0D] font-semibold" : "text-[#A6A6B2] hover:text-white"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="terminal-tab-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded bg-[#2DD4BF]"
+                    className="absolute inset-0 rounded bg-[#E86238]"
                   />
                 )}
                 <span className="relative z-10">{tab.label}</span>
@@ -103,7 +103,7 @@ export default function InteractiveTerminal() {
             className="space-y-3"
           >
             <p className="text-[#A1A1AA]">
-              <span className="text-[#2DD4BF] font-semibold">$</span>{" "}
+              <span className="text-[#E86238] font-semibold">$</span>{" "}
               <span className="text-white">{current.command}</span>
             </p>
 
@@ -112,9 +112,9 @@ export default function InteractiveTerminal() {
                 <p className="text-[#71717A]">{"{"}</p>
                 {current.lines.map((line) => (
                   <p key={line.key} className="pl-3 sm:pl-4 leading-relaxed break-words">
-                    <span className="text-[#93C5FD]">&quot;{line.key}&quot;</span>
+                    <span className="text-[#D4D4D8]">&quot;{line.key}&quot;</span>
                     <span className="text-[#71717A]">: </span>
-                    <span className={line.accent ? "text-[#2DD4BF]" : "text-[#FDE68A]"}>
+                    <span className={line.accent ? "text-[#E86238]" : "text-[#FDE68A]"}>
                       {line.val}
                     </span>
                   </p>
@@ -127,7 +127,7 @@ export default function InteractiveTerminal() {
               <div className="space-y-2 pt-1">
                 {current.list.map((item) => (
                   <div key={item.tag} className="flex items-start gap-3 leading-relaxed">
-                    <span className="px-1.5 py-0.5 rounded bg-[#2DD4BF]/15 text-[#2DD4BF] text-[10px] font-semibold shrink-0 mt-0.5">
+                    <span className="px-1.5 py-0.5 rounded bg-[#E86238]/15 text-[#E86238] text-[10px] font-semibold shrink-0 mt-0.5">
                       {item.tag}
                     </span>
                     <span className="text-[#E4E4E7]">{item.text}</span>
@@ -145,7 +145,7 @@ export default function InteractiveTerminal() {
                   >
                     <span className="text-[#A1A1AA]">{m.k}</span>
                     <span className="inline-flex items-center gap-2">
-                      <span className="text-[#2DD4BF] font-semibold">{m.v}</span>
+                      <span className="text-[#E86238] font-semibold">{m.v}</span>
                       <span className="text-[11px] text-[#71717A] hidden xs:inline">
                         {m.note}
                       </span>

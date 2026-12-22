@@ -95,7 +95,7 @@ export default function ContactForm() {
   };
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-lg bg-surface border border-borderc-strong text-fg placeholder:text-fg-muted text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
+    "w-full px-3.5 py-2.5 rounded-[2px] bg-surface border border-borderc-strong text-fg placeholder:text-fg-muted text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 transition-colors";
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -217,7 +217,7 @@ export default function ContactForm() {
         {status.type === "success" && (
           <p
             role="status"
-            className="p-3.5 rounded-lg bg-accent-soft border border-accent/40 text-accent text-sm font-medium"
+            className="p-3.5 rounded-[2px] bg-accent-soft border border-accent/40 text-accent text-sm font-medium"
           >
             {status.message}
           </p>
@@ -226,14 +226,14 @@ export default function ContactForm() {
         {status.type === "error" && (
           <div
             role="alert"
-            className="p-4 rounded-lg bg-surface-elevated border border-borderc-strong text-fg text-sm space-y-2"
+            className="p-4 rounded-[2px] bg-surface-elevated border border-borderc-strong text-fg text-sm space-y-2"
           >
             <p>{status.message}</p>
             <a
               href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(
                 form.subject || "Hello Chinmay"
               )}&body=${encodeURIComponent(form.message)}`}
-              className="inline-block font-medium text-accent underline underline-offset-4"
+              className="editorial-link-accent inline-block font-medium"
             >
               Open in your email app
             </a>
@@ -243,7 +243,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status.type === "loading"}
-          className="btn-press inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-accent-btn hover:bg-accent-hover disabled:opacity-60 text-accent-btnfg text-sm font-semibold"
+          className="btn-press inline-flex items-center justify-center px-6 py-3 rounded-[2px] bg-accent-btn hover:bg-accent-hover disabled:opacity-60 text-accent-btnfg text-sm font-medium"
         >
           {status.type === "loading" ? "Sending..." : "Send message"}
         </button>

@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
-import ScrollKineticStrip from "@/components/ScrollKineticStrip";
-import AnimatedCounter from "@/components/AnimatedCounter";
-import SpotlightCard from "@/components/SpotlightCard";
 import StackFlow from "@/components/StackFlow";
 import ProjectVisual from "@/components/ProjectVisual";
-import { Reveal } from "@/components/MotionPrimitives";
+import { HeadingReveal, MediaSettle, Reveal } from "@/components/MotionPrimitives";
 import { experiences, projects, skillGroups } from "@/data/portfolio";
+import { getGitHubStats } from "@/lib/github";
 import { siteConfig } from "@/lib/site";
+
+export const revalidate = 3600;
 
 export const metadata = {
   title: `${siteConfig.name} · ${siteConfig.role}`,
@@ -16,254 +16,197 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
-const stats = [
-  { target: 60, prefix: "~", suffix: "%", barPercent: 60, label: "Faster exam setup", sub: "DGCA & EASA platform" },
-  { target: 20, prefix: "-", suffix: "%", barPercent: 20, label: "API latency cut", sub: "Redis hot-path cache" },
-  { target: 30, prefix: "-", suffix: "%", barPercent: 30, label: "Less manual work", sub: "Auto PDF certificates" },
-  { target: 100, prefix: "", suffix: "+", barPercent: 100, label: "LeetCode solved", sub: "DSA & problem solving" },
-];
-
-export default function HomePage() {
+export default async function HomePage() {
   const featured = projects.filter((p) => p.featured);
+  const githubStats = await getGitHubStats();
 
   return (
     <>
-      <HeroSection />
-      <ScrollKineticStrip />
+      <HeroSection githubStats={githubStats} />
 
-      {/* Animated Count-Up Metrics */}
-      <section className="py-12 sm:py-16 border-b border-borderc">
+      {/* Selected Work — Alternating Ruled Editorial Spreads */}
+      <section id="work" className="py-20 sm:py-28 border-b border-borderc">
         <div className="container-site">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {stats.map((s, idx) => (
-              <Reveal key={s.label} delay={idx * 0.05}>
-                <SpotlightCard className="p-5 sm:p-6 h-full">
-                  <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-accent">
-                    <AnimatedCounter
-                      target={s.target}
-                      prefix={s.prefix}
-                      suffix={s.suffix}
-                      barPercent={s.barPercent}
-                    />
-                  </div>
-                  <p className="text-sm font-semibold text-fg mt-3">{s.label}</p>
-                  <p className="font-mono text-[11px] text-fg-muted mt-0.5">{s.sub}</p>
-                </SpotlightCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Bento Featured Projects */}
-      <section id="work" className="py-16 sm:py-24 border-b border-borderc">
-        <div className="container-site">
-          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-            <div className="space-y-2 max-w-xl">
-              <span className="font-mono text-xs text-accent">{"// selected_work"}</span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-fg">
-                Production systems &amp; builds
-              </h2>
-            </div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-borderc">
+            <HeadingReveal
+              title="Selected work"
+              subtitle="Personal full-stack builds first, followed by production systems built at Vighnotech."
+            />
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover transition-colors w-fit"
+              className="group editorial-link-accent inline-flex items-center gap-1.5 text-sm font-medium shrink-0 w-fit"
             >
-              All {projects.length} projects
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <span>All {projects.length} projects</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
-          </Reveal>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+          <div className="divide-y divide-borderc">
             {featured.map((project, idx) => {
-              const span =
-                idx === 0
-                  ? "md:col-span-12"
-                  : idx === 1 || idx === 2
-                  ? "md:col-span-6"
-                  : "md:col-span-6";
+              const reversed = idx % 2 === 1;
 
               return (
-                <Reveal key={project.slug} delay={idx * 0.05} className={span}>
-                  <SpotlightCard className="group h-full p-5 sm:p-6">
-                    <div
-                      className={
-                        idx === 0
-                          ? "grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center h-full"
-                          : "flex flex-col gap-5 h-full"
-                      }
+                <article
+                  key={project.slug}
+                  className="group py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+                >
+                  <MediaSettle
+                    className={`lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}
+                  >
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="block"
+                      aria-label={`View ${project.title}`}
                     >
+                      <ProjectVisual
+                        project={project}
+                        priority={idx === 0}
+                        aspectClass="aspect-[16/10]"
+                      />
+                    </Link>
+                  </MediaSettle>
+
+                  <Reveal
+                    delay={0.05}
+                    className={`lg:col-span-5 flex flex-col justify-between gap-6 ${
+                      reversed ? "lg:order-1" : ""
+                    }`}
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-4 font-mono text-[11.5px] text-fg-muted border-b border-borderc pb-2.5">
+                        <span>{project.category}</span>
+                        <span className="tabular-nums">{project.year}</span>
+                      </div>
+
+                      <h3 className="font-display font-optical text-2xl sm:text-[2rem] font-normal tracking-[-0.015em] text-fg leading-[1.14]">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="hover:text-accent transition-colors"
+                        >
+                          {project.title}
+                        </Link>
+                      </h3>
+
+                      <p className="text-[15px] text-fg-secondary leading-[1.68] max-w-[46ch]">
+                        {project.summary}
+                      </p>
+
+                      <p className="font-mono text-[11.5px] text-fg-muted leading-relaxed">
+                        {project.stack.slice(0, 6).join(" · ")}
+                      </p>
+                    </div>
+
+                    <div className="pt-2 flex flex-wrap items-center justify-between gap-4 text-sm">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className={idx === 0 ? "lg:col-span-7 block" : "block"}
-                        aria-label={`View ${project.title}`}
+                        className="editorial-link-accent inline-flex items-center gap-1.5 font-medium"
                       >
-                        <ProjectVisual
-                          project={project}
-                          priority={idx === 0}
-                          aspectClass="aspect-[16/10]"
-                        />
+                        <span>Read case study</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
 
-                      <div
-                        className={`flex flex-col justify-between gap-5 ${
-                          idx === 0 ? "lg:col-span-5" : "flex-1"
-                        }`}
-                      >
-                        <div className="space-y-3">
-                          <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                            <span className="text-accent">{project.category}</span>
-                            <span className="text-fg-muted">{project.year}</span>
-                          </div>
-
-                          <h3 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-fg leading-snug">
-                            <Link
-                              href={`/projects/${project.slug}`}
-                              className="hover:text-accent transition-colors"
-                            >
-                              {project.title}
-                            </Link>
-                          </h3>
-
-                          <p className="text-sm text-fg-secondary leading-relaxed">
-                            {project.summary}
-                          </p>
-
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {project.stack.slice(0, idx === 0 ? 7 : 5).map((item) => (
-                              <span
-                                key={item}
-                                className="px-2 py-0.5 rounded bg-surface-elevated border border-borderc font-mono text-[10.5px] text-fg-secondary"
-                              >
-                                {item}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="pt-4 border-t border-borderc flex flex-wrap items-center justify-between gap-3 text-xs font-medium">
-                          <Link
-                            href={`/projects/${project.slug}`}
-                            className="inline-flex items-center gap-1.5 text-fg hover:text-accent transition-colors"
+                      <div className="flex items-center gap-4 text-[13px] text-fg-secondary">
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="editorial-link inline-flex items-center gap-0.5"
                           >
-                            Case study
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          </Link>
-
-                          <div className="flex items-center gap-4 font-mono text-[11px]">
-                            {project.github && (
-                              <a
-                                href={project.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-0.5 text-fg-muted hover:text-fg transition-colors"
-                              >
-                                Code
-                                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                              </a>
-                            )}
-                            {project.live && (
-                              <a
-                                href={project.live}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-0.5 text-accent hover:text-accent-hover transition-colors"
-                              >
-                                Live
-                                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                              </a>
-                            )}
-                          </div>
-                        </div>
+                            Code
+                            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.live && (
+                          <a
+                            href={project.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="editorial-link inline-flex items-center gap-0.5"
+                          >
+                            Live
+                            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                        )}
                       </div>
                     </div>
-                  </SpotlightCard>
-                </Reveal>
+                  </Reveal>
+                </article>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Scroll-Driven Architecture Pipeline */}
+      {/* Scroll-Driven Architecture Specification Sheet */}
       <StackFlow />
 
-      {/* Experience */}
-      <section id="experience" className="py-16 sm:py-24 border-b border-borderc">
-        <div className="container-site">
-          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div className="space-y-2">
-              <span className="font-mono text-xs text-accent">{"// experience"}</span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-fg">
-                {experiences[0].company} — {experiences[0].role}
-              </h2>
+      {/* Experience — Sticky Header Column + Ruled Row Ledger */}
+      <section id="experience" className="py-20 sm:py-28 border-b border-borderc">
+        <div className="container-site grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+            <HeadingReveal title={experiences[0].company} />
+            <div className="space-y-1 text-sm">
+              <p className="font-medium text-fg">{experiences[0].role}</p>
               <p className="font-mono text-xs text-fg-muted">
                 {experiences[0].duration} · {experiences[0].location}
               </p>
             </div>
-            <Link
-              href="/resume"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover transition-colors w-fit"
-            >
-              Full resume &amp; certifications
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </Reveal>
+            <p className="text-[14.5px] text-fg-secondary leading-relaxed max-w-[34ch]">
+              {experiences[0].summary}
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/resume"
+                className="group editorial-link-accent inline-flex items-center gap-1.5 text-sm font-medium"
+              >
+                <span>Full resume &amp; certifications</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-            {experiences[0].highlights.map((item, idx) => (
-              <Reveal key={item.metric} delay={idx * 0.04}>
-                <SpotlightCard className="p-5 sm:p-6 h-full" tilt={false}>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2
-                      className="w-4 h-4 text-accent shrink-0 mt-1"
-                      aria-hidden="true"
-                    />
-                    <div className="space-y-1.5">
-                      <span className="inline-block font-mono text-[11px] font-semibold text-accent">
-                        {item.metric}
-                      </span>
-                      <p className="text-sm text-fg-secondary leading-relaxed">
-                        {item.text}
-                      </p>
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </Reveal>
+          <div className="lg:col-span-8 divide-y divide-borderc border-y border-borderc">
+            {experiences[0].highlights.map((item) => (
+              <div
+                key={item.metric}
+                className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
+              >
+                <p className="sm:col-span-4 font-display text-lg font-medium text-accent">
+                  {item.metric}
+                </p>
+                <p className="sm:col-span-8 text-[15px] text-fg-secondary leading-[1.68]">
+                  {item.text}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Tech Matrix */}
-      <section className="py-16 sm:py-24">
-        <div className="container-site space-y-10">
-          <Reveal className="space-y-2">
-            <span className="font-mono text-xs text-accent">{"// toolbox"}</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-fg">
-              Tech stack &amp; tooling
-            </h2>
-          </Reveal>
+      {/* Stack & Tooling — Ruled Specification Index */}
+      <section className="py-20 sm:py-28">
+        <div className="container-site grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-4">
+            <HeadingReveal
+              title="Stack & tooling"
+              subtitle="Daily tools across frontend, backend, data, and deployment."
+            />
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {skillGroups.map((group, idx) => (
-              <Reveal key={group.category} delay={idx * 0.04}>
-                <SpotlightCard className="p-5 sm:p-6 h-full" tilt={false}>
-                  <h3 className="font-display text-base font-bold text-fg mb-3">
-                    {group.category}
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="px-2.5 py-1 rounded-md bg-surface-elevated border border-borderc font-mono text-[11px] text-fg-secondary"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </SpotlightCard>
-              </Reveal>
+          <div className="lg:col-span-8 divide-y divide-borderc border-y border-borderc">
+            {skillGroups.map((group) => (
+              <div
+                key={group.category}
+                className="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline"
+              >
+                <h3 className="sm:col-span-4 text-sm font-semibold text-fg">
+                  {group.category}
+                </h3>
+                <p className="sm:col-span-8 text-[14.5px] text-fg-secondary leading-relaxed">
+                  {group.items.join(", ")}
+                </p>
+              </div>
             ))}
           </div>
         </div>
